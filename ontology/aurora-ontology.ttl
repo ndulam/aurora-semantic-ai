@@ -1,0 +1,223 @@
+@prefix : <https://example.org/aurora#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <https://example.org/aurora> .
+
+<https://example.org/aurora> rdf:type owl:Ontology ;
+                              owl:versionIRI <https://example.org/aurora/1.0.0> .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  https://example.org/aurora#customerHasExposureTo
+:customerHasExposureTo rdf:type owl:ObjectProperty ;
+                       rdfs:subPropertyOf owl:topObjectProperty ;
+                       rdfs:domain :Customer ;
+                       rdfs:range :AssetClass ;
+                       owl:propertyChainAxiom ( :ownsPortfolio
+                                                :portfolioHasExposureTo
+                                              ) .
+
+
+###  https://example.org/aurora#holdsProduct
+:holdsProduct rdf:type owl:ObjectProperty ;
+              rdfs:subPropertyOf owl:topObjectProperty ;
+              rdfs:domain :Portfolio ;
+              rdfs:range :FinancialProduct .
+
+
+###  https://example.org/aurora#ownsPortfolio
+:ownsPortfolio rdf:type owl:ObjectProperty ;
+               rdfs:subPropertyOf owl:topObjectProperty ;
+               rdfs:domain :Customer ;
+               rdfs:range :Portfolio .
+
+
+###  https://example.org/aurora#portfolioHasExposureTo
+:portfolioHasExposureTo rdf:type owl:ObjectProperty ;
+                        rdfs:subPropertyOf owl:topObjectProperty ;
+                        rdfs:domain :Portfolio ;
+                        rdfs:range :AssetClass ;
+                        owl:propertyChainAxiom ( :holdsProduct
+                                                 :providesExposureTo
+                                               ) .
+
+
+###  https://example.org/aurora#providesExposureTo
+:providesExposureTo rdf:type owl:ObjectProperty ;
+                    rdfs:subPropertyOf owl:topObjectProperty ;
+                    rdfs:domain :FinancialProduct ;
+                    rdfs:range :AssetClass .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  https://example.org/aurora#customerId
+:customerId rdf:type owl:DatatypeProperty ;
+            rdfs:domain :Customer ;
+            rdfs:range xsd:string .
+
+
+###  https://example.org/aurora#customerName
+:customerName rdf:type owl:DatatypeProperty ;
+              rdfs:domain :Customer ;
+              rdfs:range xsd:string .
+
+
+###  https://example.org/aurora#marketValue
+:marketValue rdf:type owl:DatatypeProperty ;
+             rdfs:domain :Portfolio ;
+             rdfs:range xsd:decimal .
+
+
+###  https://example.org/aurora#portfolioId
+:portfolioId rdf:type owl:DatatypeProperty ;
+             rdfs:domain :Portfolio ;
+             rdfs:range xsd:string .
+
+
+###  https://example.org/aurora#productId
+:productId rdf:type owl:DatatypeProperty ;
+           rdfs:domain :FinancialProduct ;
+           rdfs:range xsd:string .
+
+
+###  https://example.org/aurora#productName
+:productName rdf:type owl:DatatypeProperty ;
+             rdfs:domain :FinancialProduct ;
+             rdfs:range xsd:string .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://www.semanticweb.org/nares/ontologies/2026/11/untitled-ontology-9/AssetClass
+:AssetClass rdf:type owl:Class ;
+            rdfs:comment "A category of investments sharing common economic characteristics." .
+
+
+###  http://www.semanticweb.org/nares/ontologies/2026/11/untitled-ontology-9/BondMutualFund
+:BondMutualFund rdf:type owl:Class ;
+                rdfs:subClassOf :MutualFund ;
+                rdfs:comment "A mutual fund primarily investing in debt securities." .
+
+
+###  http://www.semanticweb.org/nares/ontologies/2026/11/untitled-ontology-9/Customer
+:Customer rdf:type owl:Class ;
+          rdfs:comment "An individual who maintains an investment relationship with Aurora Wealth." .
+
+
+###  http://www.semanticweb.org/nares/ontologies/2026/11/untitled-ontology-9/ETF
+:ETF rdf:type owl:Class ;
+     rdfs:subClassOf :FinancialProduct ;
+     rdfs:comment "An investment fund whose shares are traded on an exchange." .
+
+
+###  http://www.semanticweb.org/nares/ontologies/2026/11/untitled-ontology-9/EquityMutualFund
+:EquityMutualFund rdf:type owl:Class ;
+                  rdfs:subClassOf :MutualFund ;
+                  rdfs:comment "A mutual fund primarily investing in equity securities." .
+
+
+###  http://www.semanticweb.org/nares/ontologies/2026/11/untitled-ontology-9/FinancialProduct
+:FinancialProduct rdf:type owl:Class ;
+                  rdfs:comment "An investment instrument available for inclusion in a portfolio." .
+
+
+###  http://www.semanticweb.org/nares/ontologies/2026/11/untitled-ontology-9/MutualFund
+:MutualFund rdf:type owl:Class ;
+            rdfs:subClassOf :FinancialProduct ;
+            rdfs:comment "A pooled investment vehicle that invests in a collection of assets." .
+
+
+###  http://www.semanticweb.org/nares/ontologies/2026/11/untitled-ontology-9/Portfolio
+:Portfolio rdf:type owl:Class ;
+           rdfs:comment "A collection of investments managed for a customer." .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  https://example.org/aurora#AuroraBondFund
+:AuroraBondFund rdf:type owl:NamedIndividual ,
+                         :BondMutualFund ;
+                :providesExposureTo :FixedIncome ;
+                :productId "P002" ;
+                :productName "Aurora Bond Fund" .
+
+
+###  https://example.org/aurora#AuroraRetirementIncomeCapsule
+:AuroraRetirementIncomeCapsule rdf:type owl:NamedIndividual ,
+                                        :FinancialProduct ;
+                               :providesExposureTo :Cash ,
+                                                   :Equity ,
+                                                   :FixedIncome ;
+                               :productId "P999" ;
+                               :productName "Aurora Retirement Income Capsule" .
+
+
+###  https://example.org/aurora#AuroraUSEquityFund
+:AuroraUSEquityFund rdf:type owl:NamedIndividual ,
+                             :EquityMutualFund ;
+                    :providesExposureTo :Equity ;
+                    :productId "P001" ;
+                    :productName "Aurora US Equity Fund" .
+
+
+###  https://example.org/aurora#Cash
+:Cash rdf:type owl:NamedIndividual ,
+               :AssetClass .
+
+
+###  https://example.org/aurora#Equity
+:Equity rdf:type owl:NamedIndividual ,
+                 :AssetClass .
+
+
+###  https://example.org/aurora#FixedIncome
+:FixedIncome rdf:type owl:NamedIndividual ,
+                      :AssetClass .
+
+
+###  https://example.org/aurora#JohnSmith
+:JohnSmith rdf:type owl:NamedIndividual ,
+                    :Customer ;
+           :ownsPortfolio :PF101 ;
+           :customerId "C001" ;
+           :customerName "John Smith" .
+
+
+###  https://example.org/aurora#PF101
+:PF101 rdf:type owl:NamedIndividual ,
+                :Portfolio ;
+       :holdsProduct :AuroraRetirementIncomeCapsule ,
+                     :AuroraUSEquityFund ;
+       :marketValue 250000 ;
+       :portfolioId "PF101" .
+
+
+###  https://example.org/aurora#PF102
+:PF102 rdf:type owl:NamedIndividual ,
+                :Portfolio ;
+       :holdsProduct :AuroraBondFund ;
+       :marketValue 150000 ;
+       :portfolioId "PF102" .
+
+
+###  https://example.org/aurora#SarahJohnson
+:SarahJohnson rdf:type owl:NamedIndividual ,
+                       :Customer ;
+              :ownsPortfolio :PF102 ;
+              :customerId "C002" ;
+              :customerName "Sarah Johnson" .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi

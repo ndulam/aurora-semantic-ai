@@ -1,0 +1,20 @@
+@prefix : <https://example.org/aurora#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+:EquityExposedPortfolio
+    a owl:Class ;
+    rdfs:comment
+        "A portfolio with exposure to the equity asset class." ;
+
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            :Portfolio
+            [
+                a owl:Restriction ;
+                owl:onProperty :portfolioHasExposureTo ;
+                owl:hasValue :Equity
+            ]
+        )
+    ] .

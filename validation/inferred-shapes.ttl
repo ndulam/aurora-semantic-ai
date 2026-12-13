@@ -1,0 +1,13 @@
+@prefix aw: <https://example.org/aurora#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+aw:PortfolioExposureShape
+    a sh:NodeShape ;
+    sh:targetClass aw:Portfolio ;
+
+    sh:property [
+        sh:path aw:portfolioHasExposureTo ;
+        sh:minCount 1 ;
+        sh:class aw:AssetClass ;
+        sh:message "Portfolio must have at least one established asset class exposure."
+    ] .

@@ -1,0 +1,88 @@
+@prefix : <https://example.org/aurora#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/aurora> a owl:Ontology ;
+    owl:versionIRI <https://example.org/aurora/1.0.0> .
+
+:BondMutualFund a owl:Class ;
+    rdfs:comment "A mutual fund primarily investing in debt securities." ;
+    rdfs:subClassOf :MutualFund .
+
+:ETF a owl:Class ;
+    rdfs:comment "An investment fund whose shares are traded on an exchange." ;
+    rdfs:subClassOf :FinancialProduct .
+
+:EquityMutualFund a owl:Class ;
+    rdfs:comment "A mutual fund primarily investing in equity securities." ;
+    rdfs:subClassOf :MutualFund .
+
+:customerHasExposureTo a owl:ObjectProperty ;
+    rdfs:domain :Customer ;
+    rdfs:range :AssetClass ;
+    rdfs:subPropertyOf owl:topObjectProperty ;
+    owl:propertyChainAxiom ( :ownsPortfolio :portfolioHasExposureTo ) .
+
+:customerId a owl:DatatypeProperty ;
+    rdfs:domain :Customer ;
+    rdfs:range xsd:string .
+
+:customerName a owl:DatatypeProperty ;
+    rdfs:domain :Customer ;
+    rdfs:range xsd:string .
+
+:marketValue a owl:DatatypeProperty ;
+    rdfs:domain :Portfolio ;
+    rdfs:range xsd:decimal .
+
+:portfolioId a owl:DatatypeProperty ;
+    rdfs:domain :Portfolio ;
+    rdfs:range xsd:string .
+
+:productId a owl:DatatypeProperty ;
+    rdfs:domain :FinancialProduct ;
+    rdfs:range xsd:string .
+
+:productName a owl:DatatypeProperty ;
+    rdfs:domain :FinancialProduct ;
+    rdfs:range xsd:string .
+
+:holdsProduct a owl:ObjectProperty ;
+    rdfs:domain :Portfolio ;
+    rdfs:range :FinancialProduct ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+:ownsPortfolio a owl:ObjectProperty ;
+    rdfs:domain :Customer ;
+    rdfs:range :Portfolio ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+:portfolioHasExposureTo a owl:ObjectProperty ;
+    rdfs:domain :Portfolio ;
+    rdfs:range :AssetClass ;
+    rdfs:subPropertyOf owl:topObjectProperty ;
+    owl:propertyChainAxiom ( :holdsProduct :providesExposureTo ) .
+
+:providesExposureTo a owl:ObjectProperty ;
+    rdfs:domain :FinancialProduct ;
+    rdfs:range :AssetClass ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+:MutualFund a owl:Class ;
+    rdfs:comment "A pooled investment vehicle that invests in a collection of assets." ;
+    rdfs:subClassOf :FinancialProduct .
+
+:AssetClass a owl:Class ;
+    rdfs:comment "A category of investments sharing common economic characteristics." .
+
+:Customer a owl:Class ;
+    rdfs:comment "An individual who maintains an investment relationship with Aurora Wealth." .
+
+:Portfolio a owl:Class ;
+    rdfs:comment "A collection of investments managed for a customer." .
+
+:FinancialProduct a owl:Class ;
+    rdfs:comment "An investment instrument available for inclusion in a portfolio." .
+

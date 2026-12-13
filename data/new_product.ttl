@@ -1,0 +1,11 @@
+@prefix : <https://example.org/aurora#> .
+
+:AuroraRetirementIncomeCapsule
+    a :FinancialProduct ;
+    :productId "P999" ;
+    :productName "Aurora Retirement Income Capsule" ;
+    :providesExposureTo :Equity ,
+                        :FixedIncome ,
+                        :Cash .
+
+:PF101 :holdsProduct :AuroraRetirementIncomeCapsule .

@@ -1,0 +1,17 @@
+
+@prefix aw: <https://example.org/aurora#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+aw:PortfolioShape
+    a sh:NodeShape ;
+
+    sh:targetClass aw:Portfolio ;
+
+    sh:property [
+        sh:path aw:portfolioId ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "A portfolio must have exactly one string identifier."
+    ] .

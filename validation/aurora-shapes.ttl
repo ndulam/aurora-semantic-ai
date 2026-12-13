@@ -1,0 +1,115 @@
+
+@prefix aw: <https://example.org/aurora#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# ========================================
+# CUSTOMER SHAPE
+# ========================================
+
+aw:CustomerShape
+    a sh:NodeShape ;
+    sh:targetClass aw:Customer ;
+
+    sh:property [
+        sh:path aw:customerId ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "Customer must have exactly one string ID."
+    ] ;
+
+    sh:property [
+        sh:path aw:customerName ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "Customer must have exactly one string name."
+    ] ;
+
+    sh:property [
+        sh:path aw:ownsPortfolio ;
+        sh:minCount 1 ;
+        sh:class aw:Portfolio ;
+        sh:message "Customer must own at least one Portfolio."
+    ] .
+
+
+# ========================================
+# PORTFOLIO SHAPE
+# ========================================
+
+aw:PortfolioShape
+    a sh:NodeShape ;
+    sh:targetClass aw:Portfolio ;
+
+    sh:property [
+        sh:path aw:portfolioId ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "Portfolio must have exactly one string ID."
+    ] ;
+
+    sh:property [
+        sh:path aw:marketValue ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+
+        sh:or (
+            [ sh:datatype xsd:decimal ]
+            [ sh:datatype xsd:integer ]
+        ) ;
+
+        sh:minInclusive 0 ;
+
+        sh:message "Market value must be one non-negative integer or decimal."
+    ] ;
+
+    sh:property [
+        sh:path [
+            sh:inversePath aw:ownsPortfolio
+        ] ;
+        sh:minCount 1 ;
+        sh:class aw:Customer ;
+        sh:message "Portfolio must have at least one Customer owner."
+    ] ;
+
+    sh:property [
+        sh:path aw:holdsProduct ;
+        sh:minCount 1 ;
+        sh:class aw:FinancialProduct ;
+        sh:message "Portfolio must hold at least one FinancialProduct."
+    ] .
+
+
+# ========================================
+# FINANCIAL PRODUCT SHAPE
+# ========================================
+
+aw:FinancialProductShape
+    a sh:NodeShape ;
+    sh:targetClass aw:FinancialProduct ;
+
+    sh:property [
+        sh:path aw:productId ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "FinancialProduct must have exactly one string ID."
+    ] ;
+
+    sh:property [
+        sh:path aw:productName ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "FinancialProduct must have exactly one string name."
+    ] ;
+
+    sh:property [
+        sh:path aw:providesExposureTo ;
+        sh:minCount 1 ;
+        sh:class aw:AssetClass ;
+        sh:message "FinancialProduct must provide exposure to at least one AssetClass."
+    ] .

@@ -1,0 +1,5 @@
+@prefix aw: <https://example.org/aurora#> .
+
+aw:PF999
+    a aw:Portfolio ;
+    aw:marketValue "Banana" .

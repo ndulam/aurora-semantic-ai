@@ -1,0 +1,58 @@
+@prefix : <https://example.org/aurora#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:JohnSmith a owl:NamedIndividual,
+        :Customer ;
+    :customerId "C001" ;
+    :customerName "John Smith" ;
+    :ownsPortfolio :PF101 .
+
+:SarahJohnson a owl:NamedIndividual,
+        :Customer ;
+    :customerId "C002" ;
+    :customerName "Sarah Johnson" ;
+    :ownsPortfolio :PF102 .
+
+:AuroraBondFund a owl:NamedIndividual,
+        :BondMutualFund ;
+    :productId "P002" ;
+    :productName "Aurora Bond Fund" ;
+    :providesExposureTo :FixedIncome .
+
+:AuroraRetirementIncomeCapsule a owl:NamedIndividual,
+        :FinancialProduct ;
+    :productId "P999" ;
+    :productName "Aurora Retirement Income Capsule" ;
+    :providesExposureTo :Cash,
+        :Equity,
+        :FixedIncome .
+
+:AuroraUSEquityFund a owl:NamedIndividual,
+        :EquityMutualFund ;
+    :productId "P001" ;
+    :productName "Aurora US Equity Fund" ;
+    :providesExposureTo :Equity .
+
+:Cash a owl:NamedIndividual,
+        :AssetClass .
+
+:PF101 a owl:NamedIndividual,
+        :Portfolio ;
+    :holdsProduct :AuroraRetirementIncomeCapsule,
+        :AuroraUSEquityFund ;
+    :marketValue 250000 ;
+    :portfolioId "PF101" .
+
+:PF102 a owl:NamedIndividual,
+        :Portfolio ;
+    :holdsProduct :AuroraBondFund ;
+    :marketValue 150000 ;
+    :portfolioId "PF102" .
+
+:Equity a owl:NamedIndividual,
+        :AssetClass .
+
+:FixedIncome a owl:NamedIndividual,
+        :AssetClass .
+

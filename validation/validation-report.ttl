@@ -1,0 +1,72 @@
+@prefix aw: <https://example.org/aurora#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+[] a sh:ValidationReport ;
+    sh:conforms false ;
+    sh:result [ a sh:ValidationResult ;
+            sh:focusNode aw:PF999 ;
+            sh:resultMessage "Portfolio must have exactly one string ID." ;
+            sh:resultPath aw:portfolioId ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape [ sh:datatype xsd:string ;
+                    sh:maxCount 1 ;
+                    sh:message "Portfolio must have exactly one string ID." ;
+                    sh:minCount 1 ;
+                    sh:path aw:portfolioId ] ],
+        [ a sh:ValidationResult ;
+            sh:focusNode aw:PF999 ;
+            sh:resultMessage "Market value must be one non-negative integer or decimal." ;
+            sh:resultPath aw:marketValue ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinInclusiveConstraintComponent ;
+            sh:sourceShape _:nfbe96bb3b0234f33b7af67e9faf0f06fb5 ;
+            sh:value "Banana" ],
+        [ a sh:ValidationResult ;
+            sh:focusNode aw:PF999 ;
+            sh:resultMessage "Market value must be one non-negative integer or decimal." ;
+            sh:resultPath aw:marketValue ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:OrConstraintComponent ;
+            sh:sourceShape _:nfbe96bb3b0234f33b7af67e9faf0f06fb5 ;
+            sh:value "Banana" ],
+        [ a sh:ValidationResult ;
+            sh:focusNode aw:PF999 ;
+            sh:resultMessage "Portfolio must hold at least one FinancialProduct." ;
+            sh:resultPath aw:holdsProduct ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape [ sh:class aw:FinancialProduct ;
+                    sh:message "Portfolio must hold at least one FinancialProduct." ;
+                    sh:minCount 1 ;
+                    sh:path aw:holdsProduct ] ],
+        [ a sh:ValidationResult ;
+            sh:focusNode aw:PF999 ;
+            sh:resultMessage "Portfolio must have at least one Customer owner." ;
+            sh:resultPath [ sh:inversePath aw:ownsPortfolio ] ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape [ sh:class aw:Customer ;
+                    sh:message "Portfolio must have at least one Customer owner." ;
+                    sh:minCount 1 ;
+                    sh:path [ sh:inversePath aw:ownsPortfolio ] ] ] .
+
+_:N1b3fdff15027421ba87c31af17cf24fd sh:datatype xsd:decimal .
+
+_:N3a6c189edb084118b2c33ff29e9bf7cb sh:datatype xsd:integer .
+
+_:Nc1b44949c87e400baeb86905c9fe1fbb rdf:first _:N3a6c189edb084118b2c33ff29e9bf7cb ;
+    rdf:rest () .
+
+_:Nd4fef1db4b6140339355fc9ca194cb9b rdf:first _:N1b3fdff15027421ba87c31af17cf24fd ;
+    rdf:rest _:Nc1b44949c87e400baeb86905c9fe1fbb .
+
+_:nfbe96bb3b0234f33b7af67e9faf0f06fb5 sh:maxCount 1 ;
+    sh:message "Market value must be one non-negative integer or decimal." ;
+    sh:minCount 1 ;
+    sh:minInclusive 0 ;
+    sh:or _:Nd4fef1db4b6140339355fc9ca194cb9b ;
+    sh:path aw:marketValue .
+

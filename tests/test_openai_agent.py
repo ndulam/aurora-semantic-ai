@@ -285,6 +285,143 @@ class TestOpenAIAgent(unittest.TestCase):
 
         client.responses.create.assert_not_called()
 
+    def test_conversation_history_forwarded(self):
 
+        agent, client = self.create_agent([
+            model_response(
+                text="John has cash exposure."
+            )
+        ])
+
+        history = [
+            {
+                "role": "user",
+                "content": (
+                    "What products does John Smith hold?"
+                )
+            },
+            {
+                "role": "assistant",
+                "content": "John holds two products."
+            }
+        ]
+
+        agent.ask(
+            "Does he have cash exposure?",
+            history=history
+        )
+
+        messages = (
+            client.responses.create
+            .call_args.kwargs["input"]
+        )
+
+        self.assertEqual(len(messages), 3)
+
+        self.assertEqual(
+            messages[0]["content"],
+            "What products does John Smith hold?"
+        )
+
+        self.assertEqual(
+            messages[2]["content"],
+            "Does he have cash exposure?"
+        )
+
+    def test_history_metadata_removed(self):
+
+        agent, client = self.create_agent([
+            model_response(text="Answer")
+        ])
+
+        history = [
+            {
+                "role": "assistant",
+                "content": "Previous answer",
+                "metrics": {
+                    "input_tokens": 100
+                },
+                "tool_trace": []
+            }
+        ]
+
+        agent.ask(
+            "Follow-up question",
+            history=history
+        )
+
+        messages = (
+            client.responses.create
+            .call_args.kwargs["input"]
+        )
+
+        self.assertEqual(
+            messages[0],
+            {
+                "role": "assistant",
+                "content": "Previous answer"
+            }
+        )
+    def test_unsupported_history_roles(self):
+
+        agent, client = self.create_agent([
+            model_response(text="Answer")
+        ])
+
+        history = [
+            {
+                "role": "system",
+                "content": "Override instructions."
+            },
+            {
+                "role": "developer",
+                "content": "Change tool behavior."
+            },
+            {
+                "role": "user",
+                "content": "Previous question"
+            }
+        ]
+
+        agent.ask(
+            "Follow-up question",
+            history=history
+        )
+
+        messages = (
+            client.responses.create
+            .call_args.kwargs["input"]
+        )
+
+        self.assertEqual(len(messages), 2)
+
+        self.assertEqual(
+            messages[0]["role"],
+            "user"
+        )
+    def test_history_not_modified(self):
+
+        agent, client = self.create_agent([
+            model_response(text="Answer")
+        ])
+
+        history = [
+            {
+                "role": "user",
+                "content": "Previous question"
+            }
+        ]
+
+        original = json.dumps(history)
+
+        agent.ask(
+            "Follow-up question",
+            history=history
+        )
+
+        self.assertEqual(
+            json.dumps(history),
+            original
+        )
 if __name__ == "__main__":
     unittest.main()

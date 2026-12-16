@@ -65,7 +65,44 @@ class OpenAIAgent:
                 BASE_DIR / "prompts" / "aurora_agent.txt"
         ).read_text(encoding="utf-8")
 
-    def ask(self, question):
+    @staticmethod
+    def _normalize_history(history):
+
+        if history is None:
+            return []
+
+        if not isinstance(history, list):
+            raise ValueError(
+                "Conversation history must be a list."
+            )
+
+        messages = []
+
+        for message in history:
+
+            if not isinstance(message, dict):
+                continue
+
+            role = message.get("role")
+            content = message.get("content")
+
+            if role not in ("user", "assistant"):
+                continue
+
+            if not isinstance(content, str):
+                continue
+
+            if not content.strip():
+                continue
+
+            messages.append({
+                "role": role,
+                "content": content.strip()
+            })
+
+        return messages
+
+    def ask(self, question, history=None):
 
         if not isinstance(question, str) or not question.strip():
             raise ValueError("Question must be a non-empty string.")
@@ -73,13 +110,13 @@ class OpenAIAgent:
         start = perf_counter()
 
         deadline = start + self.deadline_seconds
-
-        messages = [
+        messages = self._normalize_history(history)
+        messages.append(
             {
                 "role": "user",
-                "content": question
+                "content": question.strip()
             }
-        ]
+        )
 
         trace = []
 

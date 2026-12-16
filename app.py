@@ -1,11 +1,24 @@
 
 import streamlit as st
 
+from services.enterprise_knowledge_service import EnterpriseKnowledgeService
 from ui.resources import (
     get_knowledge_service,
     refresh_knowledge
 )
+from services.assistant_service import (
+    AssistantService,
+)
 
+from services.assistant_adapter import (
+    create_agent_runner,
+)
+
+from ui import ai_comparison
+from ui.views import ai_assistant
+from ui.views.context_explorer import (
+    render_context_explorer,
+)
 from ui.components import render_placeholder
 
 from ui.views import (
@@ -165,7 +178,11 @@ with st.sidebar:
         "RDF · OWL · SHACL · OpenAI"
     )
 
+from services.openai_agent import OpenAIAgent
 
+service = EnterpriseKnowledgeService()
+
+agent = OpenAIAgent(service)
 
 # Application routing
 
@@ -188,6 +205,26 @@ elif selected_page == "Reasoning Explorer":
 elif selected_page == "Validation Center":
 
     validation_center.render(service)
+
+elif selected_page == "Context Explorer":
+
+    render_context_explorer(service)
+
+elif selected_page == "AI Assistant":
+
+    assistant_service = AssistantService(
+        agent_runner=create_agent_runner(
+            agent
+        )
+    )
+
+    ai_assistant.render(
+        assistant_service
+    )
+elif selected_page == "AI Comparison Lab":
+
+    ai_comparison.render()
+    
 else:
 
     render_placeholder(

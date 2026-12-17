@@ -1,0 +1,16 @@
+@prefix aw: <https://example.org/aurora#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+aw:AuroraGlobalDiversifiedIncomeFund
+    a owl:NamedIndividual ,
+      aw:MutualFund ,
+      aw:FinancialProduct ;
+
+    aw:productId "P004" ;
+
+    aw:productName
+        "Aurora Global Diversified Income Fund" ;
+
+    aw:providesExposureTo
+        aw:Equity ,
+        aw:FixedIncome .

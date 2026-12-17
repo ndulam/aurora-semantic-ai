@@ -17,6 +17,7 @@ from services.assistant_adapter import (
 from .resources import (
     get_knowledge_service,
     get_ai_agent,
+    get_snapshot_manager,
 )
 
 from .components import page_header
@@ -286,6 +287,14 @@ def render():
         get_knowledge_service()
     )
 
+    manager = get_snapshot_manager()
+
+    st.caption(
+        f"Active knowledge: "
+        f"V{manager.active_version} | "
+        f"Revision: {manager.revision}"
+    )
+
     if st.button(
             "Run Architecture Comparison",
             type="primary",
@@ -318,6 +327,18 @@ def render():
                     scenario
                 )
 
+                comparison["knowledge_version"] = (
+                    manager.active_version
+                )
+
+                comparison["activation_revision"] = (
+                    manager.revision
+                )
+
+                st.session_state[
+                    "comparison_activation_revision"
+                ] = manager.revision
+
                 st.session_state[
                     "comparison_results"
                 ] = comparison
@@ -337,14 +358,14 @@ def render():
         "comparison_results"
     )
 
-    if comparison is None:
-
-        return
-
     if (
             st.session_state.get(
                 "comparison_knowledge_service"
             ) is not knowledge_service
+
+            or st.session_state.get(
+        "comparison_activation_revision"
+    ) != manager.revision
     ):
 
         st.warning(
@@ -387,18 +408,49 @@ def render():
 
     st.divider()
 
+    # st.subheader(
+    #     "Expected Business Knowledge"
+    # )
+    #
+    # st.info(
+    #     comparison["expected"]
+    # )
+    #
+    # st.caption(
+    #     "Reference answer for human evaluation. "
+    #     "This was not supplied to the models."
+    # )
+
     st.subheader(
         "Expected Business Knowledge"
     )
 
-    st.info(
-        comparison["expected"]
-    )
+    if manager.active_version == 1:
 
-    st.caption(
-        "Reference answer for human evaluation. "
-        "This was not supplied to the models."
-    )
+        st.info(
+            comparison["expected"]
+        )
+
+        st.caption(
+            "Baseline reference answer for "
+            "human evaluation. This was not "
+            "supplied to the models."
+        )
+
+    else:
+
+        st.warning(
+            "The predefined reference answer "
+            "belongs to baseline knowledge V1. "
+            "It may not be valid for the "
+            "current active snapshot."
+        )
+
+        st.caption(
+            "Use the current Context Explorer "
+            "and knowledge evidence to evaluate "
+            "these responses."
+        )
 
     st.divider()
 

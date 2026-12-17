@@ -1,0 +1,9 @@
+@prefix aw: <https://example.org/aurora#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+aw:AuroraIncompleteIncomeFund
+    a owl:NamedIndividual ,
+      aw:FinancialProduct ;
+
+    aw:productName
+        "Aurora Incomplete Income Fund" .

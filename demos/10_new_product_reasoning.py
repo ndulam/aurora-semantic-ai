@@ -55,7 +55,7 @@ reason_and_query(
 
 # Introduce new business facts
 baseline.parse(
-    BASE_DIR / "data" / "new_product.ttl",
+    BASE_DIR / "data" / "01_new_product.ttl",
     format="turtle"
 )
 

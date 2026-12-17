@@ -4,8 +4,12 @@ import streamlit as st
 from services.enterprise_knowledge_service import EnterpriseKnowledgeService
 from ui.resources import (
     get_knowledge_service,
-    refresh_knowledge
+    get_snapshot_manager,
+    get_ai_agent,
+    refresh_knowledge,
+    reset_knowledge,
 )
+from ui.views import knowledge_evolution
 from services.assistant_service import (
     AssistantService,
 )
@@ -69,7 +73,13 @@ PAGES = {
 
     "AI Comparison Lab": (
         "Compare alternative AI architectures."
-    )
+    ),
+
+    "Knowledge Evolution Studio": (
+        "Evaluate, publish and restore "
+        "enterprise knowledge."
+    ),
+
 }
 
 
@@ -106,14 +116,46 @@ with st.sidebar:
 
     st.subheader("Knowledge Infrastructure")
 
+if st.button(
+        "Refresh Application Resources",
+        use_container_width=True,
+):
+
+    refresh_knowledge()
+
+    st.rerun()
+
+st.caption(
+    "Refresh dependent resources while "
+    "retaining the active knowledge snapshot."
+)
+
+with st.expander("Reset Knowledge"):
+
+    st.warning(
+        "Resetting discards all session "
+        "publication history and reloads "
+        "the baseline knowledge files."
+    )
+
     if st.button(
-            "Refresh Knowledge",
-            use_container_width=True
+            "Reset to Baseline",
+            use_container_width=True,
     ):
 
-        refresh_knowledge()
+        try:
 
-        st.rerun()
+            reset_knowledge()
+
+            st.rerun()
+
+        except Exception as error:
+
+            st.error(
+                f"Reset failed: "
+                f"{type(error).__name__}"
+            )
+
 
     st.caption(
         "Reload ontology and instance data, "
@@ -178,11 +220,18 @@ with st.sidebar:
         "RDF · OWL · SHACL · OpenAI"
     )
 
-from services.openai_agent import OpenAIAgent
+    manager = get_snapshot_manager()
 
-service = EnterpriseKnowledgeService()
+    st.metric(
+        "Active Knowledge Version",
+        f"V{manager.active_version}"
+    )
 
-agent = OpenAIAgent(service)
+    st.caption(
+        f"Activation revision: {manager.revision}"
+    )
+
+
 
 # Application routing
 
@@ -212,19 +261,37 @@ elif selected_page == "Context Explorer":
 
 elif selected_page == "AI Assistant":
 
-    assistant_service = AssistantService(
-        agent_runner=create_agent_runner(
-            agent
-        )
-    )
+    try:
 
-    ai_assistant.render(
-        assistant_service
-    )
+        agent = get_ai_agent()
+
+        assistant_service = AssistantService(
+            agent_runner=create_agent_runner(
+                agent
+            )
+        )
+
+        ai_assistant.render(
+            assistant_service
+        )
+
+    except Exception as error:
+
+        st.error(
+            "Unable to initialize AI Assistant. "
+            f"Error type: {type(error).__name__}"
+        )
+
 elif selected_page == "AI Comparison Lab":
 
     ai_comparison.render()
-    
+
+elif selected_page == "Knowledge Evolution Studio":
+
+    knowledge_evolution.render(
+        get_snapshot_manager()
+    )
+
 else:
 
     render_placeholder(

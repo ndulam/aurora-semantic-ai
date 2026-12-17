@@ -1,0 +1,5 @@
+@prefix aw: <https://example.org/aurora#> .
+
+aw:PF102
+    aw:holdsProduct
+        aw:AuroraGlobalDiversifiedIncomeFund .

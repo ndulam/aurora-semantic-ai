@@ -1,3 +1,4 @@
+
 def create_agent_runner(agent):
 
     def run(question, history=None):
@@ -32,8 +33,9 @@ def create_agent_runner(agent):
         return {
             "status": result["status"],
             "answer": result["answer"],
+            "model": result.get("model"),
             "tool_trace": normalized_trace,
-            "metrics": metrics
+            "metrics": metrics,
         }
 
     return run

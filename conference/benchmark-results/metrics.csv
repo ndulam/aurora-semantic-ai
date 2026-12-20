@@ -1,0 +1,4 @@
+mode,successful_executions,average_latency_seconds,p95_latency_seconds,average_total_tokens,observed_total_tokens,observed_api_calls,observed_tool_calls,expected_mentions,observed_mentions,micro_mention_coverage,answers_requiring_review
+A,11,1.693362,3.056703,198.636364,2185,11,0,19,4,21.05,11
+B,11,1.412547,1.8577,362.454545,3987,11,0,19,19,100.0,4
+C,11,3.586469,3.998578,3667.909091,40347,32,21,19,19,100.0,2

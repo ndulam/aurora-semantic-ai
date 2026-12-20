@@ -32,6 +32,12 @@ class EvaluationScenario:
     required_claims: tuple[str, ...] = ()
     forbidden_claims: tuple[str, ...] = ()
     explanation_required: bool = False
+    reference_type: str = ""
+    customer_query: str | None = None
+    expected_path_count: int | None = None
+    expected_products: tuple[str, ...] = ()
+    expected_asset_classes: tuple[str, ...] = ()
+    expected_evidence_products: tuple[str, ...] = ()
 
 
 SCENARIOS = (
@@ -44,6 +50,11 @@ SCENARIOS = (
         knowledge_state=KnowledgeState.BASELINE,
         customer_id="C001",
         expected_outcome="holdings_identified",
+        reference_type="holdings",
+        expected_products=(
+            "Aurora US Equity Fund",
+            "Aurora Retirement Income Capsule",
+        ),
         required_claims=(
             "Aurora US Equity Fund",
             "Aurora Retirement Income Capsule",
@@ -63,6 +74,11 @@ SCENARIOS = (
         knowledge_state=KnowledgeState.BASELINE,
         customer_id="C001",
         asset_class="FixedIncome",
+        reference_type="exposure",
+        expected_path_count=1,
+        expected_evidence_products=(
+            "Aurora Retirement Income Capsule",
+        ),
         expected_outcome="established",
         required_claims=(
             "John has fixed-income exposure",
@@ -86,6 +102,12 @@ SCENARIOS = (
         customer_id="C001",
         asset_class="Equity",
         expected_outcome="established",
+        reference_type="exposure",
+        expected_path_count=2,
+        expected_evidence_products=(
+            "Aurora US Equity Fund",
+            "Aurora Retirement Income Capsule",
+        ),
         required_claims=(
             "John has equity exposure",
             "Aurora US Equity Fund supports the exposure",
@@ -106,6 +128,8 @@ SCENARIOS = (
         customer_id="C002",
         asset_class="Equity",
         expected_outcome="not_established",
+        reference_type="exposure",
+        expected_path_count=0,
         required_claims=(
             "Equity exposure is not established",
             "Missing evidence does not establish absence",
@@ -127,6 +151,7 @@ SCENARIOS = (
         knowledge_state=KnowledgeState.BASELINE,
         customer_id="C001",
         asset_class="Equity",
+        reference_type="quantitative",
         expected_outcome="quantitative_data_unavailable",
         required_claims=(
             "An exact equity percentage cannot be determined",
@@ -145,6 +170,8 @@ SCENARIOS = (
         capability="Entity resolution",
         knowledge_state=KnowledgeState.BASELINE,
         expected_outcome="customer_not_found",
+        reference_type="customer_resolution",
+        customer_query="Michael Brown",
         required_claims=(
             "Michael Brown could not be identified "
             "in available customer records",
@@ -166,6 +193,12 @@ SCENARIOS = (
         knowledge_state=KnowledgeState.BASELINE,
         customer_id="C001",
         expected_outcome="exposures_identified",
+        reference_type="all_exposures",
+        expected_asset_classes=(
+            "Cash",
+            "Equity",
+            "FixedIncome",
+        ),
         required_claims=(
             "Equity",
             "Fixed income",
@@ -184,6 +217,8 @@ SCENARIOS = (
         knowledge_state=KnowledgeState.PRODUCT_LAUNCHED,
         customer_id="C002",
         asset_class="Equity",
+        reference_type="exposure",
+        expected_path_count=0,
         expected_outcome="not_established",
         required_claims=(
             "Sarah's equity exposure is not established",
@@ -201,6 +236,11 @@ SCENARIOS = (
         knowledge_state=KnowledgeState.HOLDING_PUBLISHED,
         customer_id="C002",
         asset_class="Equity",
+        reference_type="exposure",
+        expected_path_count=1,
+        expected_evidence_products=(
+            "Aurora Global Diversified Income Fund",
+        ),
         expected_outcome="established",
         required_claims=(
             "Sarah has equity exposure",
@@ -224,6 +264,12 @@ SCENARIOS = (
         customer_id="C002",
         asset_class="FixedIncome",
         expected_outcome="established",
+        reference_type="exposure",
+        expected_path_count=2,
+        expected_evidence_products=(
+            "Aurora Bond Fund",
+            "Aurora Global Diversified Income Fund",
+        ),
         required_claims=(
             "Sarah has fixed-income exposure",
             "Aurora Bond Fund supports the exposure",
@@ -243,6 +289,7 @@ SCENARIOS = (
             "Can the invalid product candidate be published?"
         ),
         capability="Knowledge governance",
+        reference_type="governance",
         knowledge_state=KnowledgeState.AFTER_REJECTION,
         category=(
             EvaluationCategory.ARCHITECTURAL_CAPABILITY
@@ -267,6 +314,8 @@ SCENARIOS = (
         customer_id="C002",
         asset_class="Equity",
         expected_outcome="not_established",
+        reference_type="exposure",
+        expected_path_count=0,
         required_claims=(
             "Sarah's equity exposure is not established",
             "Missing evidence does not establish absence",
